@@ -1,0 +1,14 @@
+If:
+  PathMatch: '.*\.(cu|cuh)$'
+
+CompileFlags:
+  Add:
+    - -x
+    - cuda
+    - --cuda-path=/usr/local/cuda-13.0
+    - --cuda-host-only
+    - -nocudalib
+    - -I/tmp/cuda13-clang-shims
+    - -I/usr/local/cuda-13.0/include/cccl
+    - -std=c++17
+
