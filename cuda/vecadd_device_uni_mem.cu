@@ -1,5 +1,3 @@
-#include <__clang_cuda_builtin_vars.h>
-#include <__clang_cuda_runtime_wrapper.h>
 #include <cmath>
 #include <cstdlib>
 #include <ctime>
@@ -65,9 +63,9 @@ void unifiedMemExample(int vectorLength) {
   serialVecAdd(A, B, comparisonResult, vectorLength);
 
   if (vectorApproximateEqual(C, comparisonResult, vectorLength)) {
-    printf("Unified Memory: CPU and GPU answers match");
+    printf("Unified Memory: CPU and GPU answers match\n");
   } else {
-    printf("Unified Memory Error, Answers don't match");
+    printf("Unified Memory Error, Answers don't match\n");
   }
 
   cudaFree(A);
@@ -81,6 +79,8 @@ int main(int argc, char **argv) {
   if (argc >= 2) {
     vectorLength = std::atoi(argv[1]);
   }
+
+  unifiedMemExample(vectorLength);
 
   return 0;
 }
